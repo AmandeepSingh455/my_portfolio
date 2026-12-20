@@ -141,36 +141,32 @@ function ContactForm() {
         /* non-JSON response, e.g. backend not running */
       }
 
-      // Success only when the server confirms the email was sent
+      // Success only when the backend confirms SMTP accepted the email
       if (res.ok && data.ok) {
         setStatus('success');
-        setNotice(data.message || 'Your message has been sent.');
+        setNotice(
+          data.message ||
+            "Message sent successfully! Thank you for reaching out. I'll get back to you soon."
+        );
         setValues(EMPTY);
         setErrors({});
         startedAt.current = Date.now();
+      } else if (res.status === 400 && data.errors && typeof data.errors === 'object') {
+        setErrors(data.errors);
+        setStatus('error');
+        setNotice(data.message || 'Please fix the highlighted fields.');
+        const firstInvalid = Object.keys(data.errors)[0];
+        if (firstInvalid) document.getElementById(`contact-${firstInvalid}`)?.focus();
+      } else if (res.status === 429 && data.message) {
+        setStatus('error');
+        setNotice(data.message);
       } else {
-        const mailtoUrl = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-          `[Portfolio] ${values.subject}`
-        )}&body=${encodeURIComponent(
-          `Name: ${values.name}\nEmail: ${values.email}\n\nMessage:\n${values.message}`
-        )}`;
-        window.open(mailtoUrl, '_blank');
-        setStatus('success');
-        setNotice(`Opening email app to send your message to ${CONTACT_EMAIL}`);
-        setValues(EMPTY);
-        setErrors({});
+        setStatus('error');
+        setNotice('Unable to send your message. Please try again.');
       }
     } catch {
-      const mailtoUrl = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-        `[Portfolio] ${values.subject}`
-      )}&body=${encodeURIComponent(
-        `Name: ${values.name}\nEmail: ${values.email}\n\nMessage:\n${values.message}`
-      )}`;
-      window.open(mailtoUrl, '_blank');
-      setStatus('success');
-      setNotice(`Opening email app to send your message to ${CONTACT_EMAIL}`);
-      setValues(EMPTY);
-      setErrors({});
+      setStatus('error');
+      setNotice('Unable to send your message. Please try again.');
     } finally {
       clearTimeout(timeout);
       sendingRef.current = false;
@@ -301,7 +297,7 @@ function ContactForm() {
         {sending ? (
           <>
             <Loader2 size={18} className="animate-spin" aria-hidden="true" />
-            Sending…
+            Sending...
           </>
         ) : (
           <>

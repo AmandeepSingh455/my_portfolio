@@ -24,12 +24,12 @@ Fill in `server/.env`:
 
 | Variable | Required | Value |
 | --- | --- | --- |
-| `SMTP_USER` | yes | Gmail address that sends the emails, e.g. `deepamann455@gmail.com` |
-| `SMTP_PASS` | yes | The 16-character App Password |
-| `CONTACT_RECEIVER` | yes | `deepamann455@gmail.com` |
+| `SMTP_USER` | yes | Gmail address that sends the emails |
+| `SMTP_PASS` | yes | The 16-character Google App Password |
+| `CONTACT_EMAIL` | yes | Destination inbox Gmail address where messages are delivered |
 | `PORT` | no | `5000` (default) |
 | `CLIENT_ORIGIN` | production | Frontend URL(s), comma-separated, e.g. `https://amandeep.dev` |
-| `SMTP_HOST` / `SMTP_PORT` | no | `smtp.gmail.com` / `465` (defaults) |
+| `SMTP_HOST` / `SMTP_PORT` / `SMTP_SECURE` | no | `smtp.gmail.com` / `465` / `true` (defaults) |
 | `SERVE_CLIENT` | no | `true` to serve the built frontend from this server |
 | `TRUST_PROXY` | hosting | `1` on Render, Railway, Nginx etc. so rate limiting sees real IPs |
 

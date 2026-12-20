@@ -6,7 +6,10 @@ export default defineConfig({
   server: {
     // In development, forward /api requests to the Express backend (server/)
     proxy: {
-      '/api': 'http://localhost:5000',
+      '/api': {
+        target: 'http://localhost:5000',
+        changeOrigin: true,
+      },
     },
   },
 });

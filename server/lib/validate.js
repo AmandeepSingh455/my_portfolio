@@ -4,15 +4,17 @@
 export const LIMITS = {
   name: { min: 2, max: 100 },
   email: { min: 6, max: 254 },
+  phone: { min: 7, max: 30 },
   subject: { min: 3, max: 150 },
   message: { min: 10, max: 5000 },
 };
 
 // Practical email check: local@domain.tld, no spaces or characters that could break headers
 const EMAIL_RE = /^[^\s@<>()[\]\\,;:"']+@[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)*\.[A-Za-z]{2,}$/;
+const PHONE_RE = /^[+\d\s().-]{7,30}$/;
 
 const MAX_LINKS = 5;
-const MIN_FILL_TIME_MS = 2500;
+const MIN_FILL_TIME_MS = 1000;
 
 // Single-line fields: remove control characters (incl. CR/LF → prevents header injection)
 export function cleanLine(value) {
@@ -55,6 +57,7 @@ export function validateContact(body = {}) {
   const data = {
     name: cleanLine(body.name),
     email: cleanLine(body.email).toLowerCase(),
+    phone: cleanLine(body.phone),
     subject: cleanLine(body.subject),
     message: cleanMultiline(body.message),
   };
@@ -75,6 +78,10 @@ export function validateContact(body = {}) {
 
   if (!data.email) errors.email = 'Email address is required.';
   else if (!isValidEmail(data.email)) errors.email = 'Please enter a valid email address.';
+
+  if (data.phone && !PHONE_RE.test(data.phone)) {
+    errors.phone = 'Please enter a valid phone number.';
+  }
 
   if (!errors.message && countLinks(data.message) > MAX_LINKS) {
     errors.message = 'Please include fewer links in your message.';
