@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Jack — 3D Creator Portfolio
 
 React + Vite (JavaScript/JSX), Tailwind CSS, Framer Motion.
@@ -53,3 +54,7 @@ src/
   App.jsx      section order
   index.css    global reset, Kanit font, .hero-heading gradient
 ```
+=======
+# my_portfolio
+Personal portfolio website built with React, Vite and Tailwind CSS, showcasing my skills, experience, projects and services.
+>>>>>>> 4608afa34332a454a03aecc978ca7bf396c890af
