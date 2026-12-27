@@ -25,9 +25,6 @@ export function getEmailJsConfig(env = {}) {
   const serviceId = String(env.VITE_EMAILJS_SERVICE_ID || '').trim();
   const templateId = String(env.VITE_EMAILJS_TEMPLATE_ID || '').trim();
   const publicKey = String(env.VITE_EMAILJS_PUBLIC_KEY || '').trim();
-  const autoReplyTemplateId = String(
-    env.VITE_EMAILJS_AUTOREPLY_TEMPLATE_ID || ''
-  ).trim();
 
   const missing = [];
   if (!serviceId) missing.push('VITE_EMAILJS_SERVICE_ID');
@@ -38,7 +35,6 @@ export function getEmailJsConfig(env = {}) {
     serviceId,
     templateId,
     publicKey,
-    autoReplyTemplateId,
     missing,
     isConfigured: missing.length === 0,
   };
@@ -58,9 +54,7 @@ export function buildEmailJsTemplateParams(values, date = new Date()) {
 }
 
 /**
- * Sends the Contact Us template once. If VITE_EMAILJS_AUTOREPLY_TEMPLATE_ID is
- * explicitly configured (and distinct from the main template), sends one
- * Auto-Reply email after main delivery succeeds.
+ * Sends the Contact Us template once; EmailJS handles the linked Auto-Reply.
  */
 export async function sendContactViaEmailJs({
   values,
@@ -92,37 +86,6 @@ export async function sendContactViaEmailJs({
     const err = new Error('EmailJS did not confirm email delivery.');
     err.code = 'EMAILJS_DELIVERY_FAILED';
     throw err;
-  }
-
-  if (
-    config.autoReplyTemplateId &&
-    config.autoReplyTemplateId !== config.templateId
-  ) {
-    try {
-      const autoReplyResponse = await sendFn(
-        config.serviceId,
-        config.autoReplyTemplateId,
-        templateParams,
-        { publicKey: config.publicKey }
-      );
-      if (
-        !autoReplyResponse ||
-        (typeof autoReplyResponse.status === 'number' &&
-          autoReplyResponse.status >= 400)
-      ) {
-        console.error(
-          '[contact] EmailJS auto-reply was not accepted:',
-          autoReplyResponse?.status ?? '',
-          autoReplyResponse?.text || ''
-        );
-      }
-    } catch (autoReplyErr) {
-      console.error(
-        '[contact] EmailJS auto-reply failed:',
-        autoReplyErr?.status ?? '',
-        autoReplyErr?.text || autoReplyErr?.message || 'Unknown error'
-      );
-    }
   }
 
   return response;
