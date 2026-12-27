@@ -82,7 +82,6 @@ function ContactForm() {
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle'); // idle | sending | success | error
   const [notice, setNotice] = useState('');
-  const [honeypot, setHoneypot] = useState('');
   const sendingRef = useRef(false); // hard guard against double submits
 
   // Hide the success message after a while
@@ -111,12 +110,6 @@ function ContactForm() {
       return;
     }
 
-    if (honeypot.trim() !== '') {
-      setStatus('error');
-      setNotice('Unable to send your message. Please try again.');
-      return;
-    }
-
     sendingRef.current = true;
     setStatus('sending');
     setNotice('');
@@ -124,7 +117,11 @@ function ContactForm() {
     try {
       await sendContactViaEmailJs({
         values,
-        env: import.meta.env,
+        env: {
+          VITE_EMAILJS_SERVICE_ID: import.meta.env.VITE_EMAILJS_SERVICE_ID,
+          VITE_EMAILJS_TEMPLATE_ID: import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+          VITE_EMAILJS_PUBLIC_KEY: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+        },
         sendFn: sendEmailJs,
       });
 
@@ -162,20 +159,6 @@ function ContactForm() {
 
   return (
     <form onSubmit={onSubmit} noValidate className={`${GLASS} p-6 sm:p-8`} aria-busy={sending}>
-      {/* Honeypot: hidden from people, often filled in by bots */}
-      <div aria-hidden="true" style={{ position: 'absolute', left: '-10000px', width: 1, height: 1, overflow: 'hidden' }}>
-        <label htmlFor="contact-website">Website</label>
-        <input
-          id="contact-website"
-          name="website"
-          type="text"
-          tabIndex={-1}
-          autoComplete="off"
-          value={honeypot}
-          onChange={(e) => setHoneypot(e.target.value)}
-        />
-      </div>
-
       <div className="grid gap-5 sm:grid-cols-2">
         <Field id="contact-name" label="Full Name" error={errors.name}>
           <input
