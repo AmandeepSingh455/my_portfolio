@@ -52,7 +52,7 @@ test('detects missing EmailJS environment variables cleanly', () => {
   assert.deepEqual(partial.missing, ['VITE_EMAILJS_TEMPLATE_ID']);
 });
 
-test('triggers only the Contact Us template once when configured', async () => {
+test('triggers only the Contact Us template once when autoReplyTemplateId is unset or identical', async () => {
   const calls = [];
   const res = await sendContactViaEmailJs({
     values: sampleValues,
@@ -76,6 +76,69 @@ test('triggers only the Contact Us template once when configured', async () => {
   assert.equal(calls[0].templateParams.title, 'Portfolio Inquiry');
   assert.equal(calls[0].templateParams.name, 'Rahul Sharma');
   assert.equal(calls[0].templateParams.email, 'rahul@gmail.com');
+
+  const sameIdCalls = [];
+  await sendContactViaEmailJs({
+    values: sampleValues,
+    env: {
+      VITE_EMAILJS_SERVICE_ID: 'svc_123',
+      VITE_EMAILJS_TEMPLATE_ID: 'tpl_contact',
+      VITE_EMAILJS_PUBLIC_KEY: 'pub_xyz',
+      VITE_EMAILJS_AUTOREPLY_TEMPLATE_ID: 'tpl_contact',
+    },
+    async sendFn(serviceId, templateId) {
+      sameIdCalls.push({ serviceId, templateId });
+      return { status: 200, text: 'OK' };
+    },
+  });
+  assert.equal(sameIdCalls.length, 1);
+});
+
+test('triggers optional Auto-Reply once after Contact Us succeeds when configured distinctly', async () => {
+  const calls = [];
+  const res = await sendContactViaEmailJs({
+    values: sampleValues,
+    env: {
+      VITE_EMAILJS_SERVICE_ID: 'svc_123',
+      VITE_EMAILJS_TEMPLATE_ID: 'tpl_contact',
+      VITE_EMAILJS_PUBLIC_KEY: 'pub_xyz',
+      VITE_EMAILJS_AUTOREPLY_TEMPLATE_ID: 'tpl_autoreply',
+    },
+    date: new Date('2026-12-27T10:00:00Z'),
+    async sendFn(serviceId, templateId, templateParams, options) {
+      calls.push({ serviceId, templateId, templateParams, options });
+      return { status: 200, text: 'OK' };
+    },
+  });
+
+  assert.equal(res.status, 200);
+  assert.equal(calls.length, 2);
+  assert.equal(calls[0].templateId, 'tpl_contact');
+  assert.equal(calls[1].templateId, 'tpl_autoreply');
+  assert.equal(calls[1].templateParams.email, 'rahul@gmail.com');
+});
+
+test('does not fail primary submission if optional Auto-Reply fails after Contact Us succeeds', async () => {
+  const calls = [];
+  const res = await sendContactViaEmailJs({
+    values: sampleValues,
+    env: {
+      VITE_EMAILJS_SERVICE_ID: 'svc_123',
+      VITE_EMAILJS_TEMPLATE_ID: 'tpl_contact',
+      VITE_EMAILJS_PUBLIC_KEY: 'pub_xyz',
+      VITE_EMAILJS_AUTOREPLY_TEMPLATE_ID: 'tpl_autoreply',
+    },
+    async sendFn(_s, templateId) {
+      calls.push(templateId);
+      if (templateId === 'tpl_autoreply') {
+        throw { status: 400, text: 'Auto-reply error' };
+      }
+      return { status: 200, text: 'OK' };
+    },
+  });
+
+  assert.equal(res.status, 200);
+  assert.deepEqual(calls, ['tpl_contact', 'tpl_autoreply']);
 });
 
 test('rejects missing config and failed EmailJS delivery without faking success', async () => {
