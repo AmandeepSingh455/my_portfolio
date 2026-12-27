@@ -146,6 +146,7 @@ function ContactForm() {
       } else {
         console.error(
           '[contact] EmailJS delivery failed:',
+          err?.status ?? '',
           err?.text || err?.message || 'Unknown error'
         );
         setNotice('Unable to send your message. Please try again.');

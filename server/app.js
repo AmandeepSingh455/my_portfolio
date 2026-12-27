@@ -2,7 +2,6 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import cors from 'cors';
-import { createContactRouter } from './routes/contact.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const LOCAL_DEV_ORIGIN_RE = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i;
@@ -10,7 +9,7 @@ const LOCAL_DEV_ORIGIN_RE = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i;
 /**
  * Builds the Express application (isolated from app.listen for testing).
  */
-export function createApp({ sendEmail, rateLimitOptions } = {}) {
+export function createApp() {
   const app = express();
 
   app.disable('x-powered-by');
@@ -28,7 +27,7 @@ export function createApp({ sendEmail, rateLimitOptions } = {}) {
     next();
   });
 
-  // CORS: only configured frontend origins (plus localhost in non-production when unset)
+  // CORS: only configured frontend origins (plus localhost in non-production)
   const allowedOrigins = (process.env.CLIENT_ORIGIN || '')
     .split(',')
     .map((o) => o.trim().replace(/\/$/, ''))
@@ -52,7 +51,6 @@ export function createApp({ sendEmail, rateLimitOptions } = {}) {
   app.use(express.json({ limit: '10kb' }));
 
   app.get('/api/health', (req, res) => res.json({ ok: true }));
-  app.use('/api/contact', createContactRouter({ sendEmail, rateLimitOptions }));
 
   // Unknown API routes
   app.use('/api', (req, res) => res.status(404).json({ ok: false, message: 'Not found' }));
@@ -71,7 +69,7 @@ export function createApp({ sendEmail, rateLimitOptions } = {}) {
       return res.status(400).json({ ok: false, message: 'Invalid request.' });
     }
     console.error('[server] Unexpected error:', err);
-    return res.status(500).json({ ok: false, message: 'Unable to send your message. Please try again.' });
+    return res.status(500).json({ ok: false, message: 'Internal server error.' });
   });
 
   return app;
