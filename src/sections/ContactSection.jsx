@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { send as sendEmailJs } from '@emailjs/browser';
 import {
   AlertCircle,
   CheckCircle2,
@@ -13,17 +14,13 @@ import {
 } from 'lucide-react';
 import FadeIn from '../components/FadeIn.jsx';
 import { PROFILE } from '../data/profile.js';
+import { sendContactViaEmailJs } from '../utils/contactEmail.js';
 
 const CONTACT_EMAIL = PROFILE.email || 'deepamann455@gmail.com';
 const PHONE_NUMBER = PROFILE.phone || '+91 8360942140';
 const WHATSAPP_URL = PROFILE.socials.whatsapp || 'https://wa.me/918360942140';
 const LOCATION = 'Jalandhar, Punjab, India';
 
-// Empty in development (Vite proxies /api to the backend).
-// Set VITE_API_URL in production if the API lives on another domain.
-const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
-
-// Same limits as the backend (server/lib/validate.js)
 const LIMITS = { name: [2, 100], subject: [3, 150], message: [10, 5000] };
 const EMAIL_RE = /^[^\s@<>()[\]\\,;:"']+@[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)*\.[A-Za-z]{2,}$/;
 
@@ -87,7 +84,6 @@ function ContactForm() {
   const [notice, setNotice] = useState('');
   const [honeypot, setHoneypot] = useState('');
   const sendingRef = useRef(false); // hard guard against double submits
-  const startedAt = useRef(Date.now());
 
   // Hide the success message after a while
   useEffect(() => {
@@ -115,60 +111,47 @@ function ContactForm() {
       return;
     }
 
+    if (honeypot.trim() !== '') {
+      setStatus('error');
+      setNotice('Unable to send your message. Please try again.');
+      return;
+    }
+
     sendingRef.current = true;
     setStatus('sending');
     setNotice('');
 
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 20000);
-
     try {
-      const res = await fetch(`${API_BASE}/api/contact`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          ...values,
-          website: honeypot,
-          elapsedMs: Date.now() - startedAt.current,
-        }),
-        signal: controller.signal,
+      await sendContactViaEmailJs({
+        values,
+        env: import.meta.env,
+        sendFn: sendEmailJs,
       });
 
-      let data = {};
-      try {
-        data = await res.json();
-      } catch {
-        /* non-JSON response, e.g. backend not running */
-      }
-
-      // Success only when the backend confirms SMTP accepted the email
-      if (res.ok && data.ok) {
-        setStatus('success');
-        setNotice(
-          data.message ||
-            "Message sent successfully! Thank you for reaching out. I'll get back to you soon."
+      setStatus('success');
+      setNotice(
+        "Message sent successfully! Thank you for reaching out. I'll get back to you soon."
+      );
+      setValues(EMPTY);
+      setErrors({});
+    } catch (err) {
+      if (err?.code === 'EMAILJS_NOT_CONFIGURED') {
+        console.error(
+          '[contact] EmailJS configuration missing:',
+          Array.isArray(err.missing) ? err.missing.join(', ') : 'unknown'
         );
-        setValues(EMPTY);
-        setErrors({});
-        startedAt.current = Date.now();
-      } else if (res.status === 400 && data.errors && typeof data.errors === 'object') {
-        setErrors(data.errors);
-        setStatus('error');
-        setNotice(data.message || 'Please fix the highlighted fields.');
-        const firstInvalid = Object.keys(data.errors)[0];
-        if (firstInvalid) document.getElementById(`contact-${firstInvalid}`)?.focus();
-      } else if (res.status === 429 && data.message) {
-        setStatus('error');
-        setNotice(data.message);
+        setNotice(
+          'Email service is not configured yet. Please add the EmailJS keys and try again.'
+        );
       } else {
-        setStatus('error');
+        console.error(
+          '[contact] EmailJS delivery failed:',
+          err?.text || err?.message || 'Unknown error'
+        );
         setNotice('Unable to send your message. Please try again.');
       }
-    } catch {
       setStatus('error');
-      setNotice('Unable to send your message. Please try again.');
     } finally {
-      clearTimeout(timeout);
       sendingRef.current = false;
     }
   };
