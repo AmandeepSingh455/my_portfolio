@@ -57,16 +57,6 @@ Start the development server:
 npm run dev
 ```
 
-## Environment Variables
-
-Create a `.env.local` file in the project root.
-
-```env
-VITE_EMAILJS_SERVICE_ID=
-VITE_EMAILJS_TEMPLATE_ID=
-VITE_EMAILJS_PUBLIC_KEY=
-```
-
 Configure your EmailJS service and contact template. Link the Auto-Reply template through the EmailJS dashboard.
 
 Do not commit private credentials or local environment files to GitHub.
