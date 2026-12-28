@@ -160,7 +160,7 @@ function AvailabilityBanner() {
             e.preventDefault();
             scrollToSection('contact');
           }}
-          className="group inline-flex flex-shrink-0 items-center justify-center gap-2 self-start rounded-full bg-[#0AAEBB] px-7 py-3.5 font-medium text-[#031211] transition-colors duration-200 hover:bg-[#111827] hover:text-[#FFFFFF] md:self-auto"
+          className="group inline-flex w-full sm:w-auto flex-shrink-0 items-center justify-center gap-2 self-start rounded-full bg-[#0AAEBB] px-7 py-3.5 font-medium text-[#031211] transition-colors duration-200 hover:bg-[#111827] hover:text-[#FFFFFF] md:self-auto"
         >
           Hire Me
           <ArrowRight
@@ -178,7 +178,7 @@ export default function ServicesSection() {
   return (
     <section
       id="services"
-      className="relative bg-[#FFFFFF] px-5 sm:px-8 md:px-10 pt-20 sm:pt-24 md:pt-28 pb-6 sm:pb-8 md:pb-10"
+      className="relative bg-[#FFFFFF] px-4 sm:px-8 md:px-10 pt-16 sm:pt-24 md:pt-28 pb-6 sm:pb-8 md:pb-10"
     >
       <div className="mx-auto max-w-7xl">
         {/* Heading — same style as Skills and About */}
@@ -191,7 +191,7 @@ export default function ServicesSection() {
           <FadeIn delay={0.1} y={30}>
             <h2
               className="mt-3 font-black uppercase leading-none tracking-tight text-[#000000]"
-              style={{ fontSize: 'clamp(2.5rem, 9vw, 120px)' }}
+              style={{ fontSize: 'clamp(2.15rem, 9vw, 120px)' }}
             >
               My <span className="text-[#0AAEBB]">Services</span>
             </h2>

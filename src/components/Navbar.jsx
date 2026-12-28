@@ -57,7 +57,7 @@ export default function Navbar() {
         <a
           href="#home"
           onClick={(e) => go(e, "home")}
-          className="group flex items-center transition-transform duration-200 hover:scale-105"
+          className="group flex min-h-[40px] items-center py-0.5 transition-transform duration-200 hover:scale-105"
           aria-label="Home"
         >
           <img
@@ -136,7 +136,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="xl:hidden mx-auto mt-2 max-w-7xl rounded-3xl border border-[#EBE4D3]/10 bg-[#031211]/85 backdrop-blur-xl backdrop-saturate-150 p-3 shadow-[inset_0_1px_0_rgba(235,228,211,0.06),0_16px_40px_-12px_rgba(0,0,0,0.7)]"
+            className="xl:hidden mx-auto mt-2 max-w-7xl max-h-[calc(100svh-5.5rem)] overflow-y-auto rounded-3xl border border-[#EBE4D3]/10 bg-[#031211]/85 backdrop-blur-xl backdrop-saturate-150 p-3 shadow-[inset_0_1px_0_rgba(235,228,211,0.06),0_16px_40px_-12px_rgba(0,0,0,0.7)]"
           >
             <ul className="grid gap-1 sm:grid-cols-2">
               {NAV_LINKS.map(({ id, label }) => {

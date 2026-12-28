@@ -36,6 +36,15 @@ function HeroVideo() {
   const videoRef = useRef(null);
   const [failed, setFailed] = useState(false);
   const reducedMotion = usePrefersReducedMotion();
+  const [mobile, setMobile] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 639px)');
+    const update = () => setMobile(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
 
   // Play only while the hero is on screen and motion is allowed
   useEffect(() => {
@@ -77,7 +86,7 @@ function HeroVideo() {
       muted
       loop
       playsInline
-      preload="auto"
+      preload={mobile ? 'metadata' : 'auto'}
       poster={VIDEO_POSTER}
       aria-hidden="true"
     >
@@ -107,10 +116,10 @@ export default function HeroSection() {
       </div>
 
       {/* Content */}
-      <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 md:px-12 pt-28 pb-24 sm:pt-32">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 md:px-12 pt-24 pb-16 sm:pt-32 sm:pb-24">
         <div className="max-w-3xl">
           <FadeIn delay={0.1} y={20}>
-            <p className="text-[#0AAEBB] font-medium uppercase tracking-[0.3em] text-xs sm:text-sm">
+            <p className="text-[#0AAEBB] font-medium uppercase tracking-[0.25em] sm:tracking-[0.3em] text-xs sm:text-sm">
               Hello, I&apos;m
             </p>
           </FadeIn>
@@ -118,7 +127,7 @@ export default function HeroSection() {
           <FadeIn delay={0.2} y={30}>
             <h1
               className="mt-3 text-[#EBE4D3] font-black uppercase leading-[0.95] tracking-tight"
-              style={{ fontSize: 'clamp(2.75rem, 8vw, 7rem)' }}
+              style={{ fontSize: 'clamp(2.35rem, 8vw, 7rem)' }}
             >
               {PROFILE.fullName}
             </h1>
@@ -150,24 +159,24 @@ export default function HeroSection() {
           <FadeIn delay={0.5} y={20}>
             <ul className="mt-6 sm:mt-7 grid gap-2.5 sm:gap-3">
               {FOCUS.map(({ label, detail }) => (
-                <li key={label} className="flex items-baseline gap-3 text-sm sm:text-base">
+                <li key={label} className="flex items-baseline gap-2.5 sm:gap-3 text-sm sm:text-base">
                   <span className="mt-1 h-1.5 w-1.5 flex-shrink-0 translate-y-[-2px] rounded-full bg-[#0AAEBB]" />
-                  <span className="font-medium text-[#EBE4D3] w-28 sm:w-32 flex-shrink-0">{label}</span>
-                  <span className="font-light text-[#EBE4D3]/65">{detail}</span>
+                  <span className="font-medium text-[#EBE4D3] w-24 sm:w-32 flex-shrink-0">{label}</span>
+                  <span className="font-light text-[#EBE4D3]/65 min-w-0">{detail}</span>
                 </li>
               ))}
             </ul>
           </FadeIn>
 
           <FadeIn delay={0.6} y={20}>
-            <div className="mt-8 sm:mt-10 flex flex-wrap items-center gap-3 sm:gap-4">
+            <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
               <a
                 href="#projects"
                 onClick={(e) => {
                   e.preventDefault();
                   scrollToSection('projects');
                 }}
-                className="group inline-flex items-center gap-2 rounded-full bg-[#0AAEBB] px-6 sm:px-7 py-3 sm:py-3.5 text-sm sm:text-base font-medium text-[#031211] transition-colors duration-200 hover:bg-[#EBE4D3]"
+                className="group inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#0AAEBB] px-6 sm:px-7 py-3 sm:py-3.5 text-sm sm:text-base font-medium text-[#031211] transition-colors duration-200 hover:bg-[#EBE4D3]"
               >
                 Explore My Work
                 <ArrowRight
@@ -179,7 +188,7 @@ export default function HeroSection() {
               <a
                 href={PROFILE.resumeUrl}
                 download={PROFILE.resumeFileName}
-                className="inline-flex items-center gap-2 rounded-full border border-[#EBE4D3]/40 px-6 sm:px-7 py-3 sm:py-3.5 text-sm sm:text-base font-medium text-[#EBE4D3] transition-colors duration-200 hover:border-[#EBE4D3] hover:bg-[#EBE4D3]/10"
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-[#EBE4D3]/40 px-6 sm:px-7 py-3 sm:py-3.5 text-sm sm:text-base font-medium text-[#EBE4D3] transition-colors duration-200 hover:border-[#EBE4D3] hover:bg-[#EBE4D3]/10"
               >
                 <Download size={18} aria-hidden="true" />
                 Download Resume

@@ -89,7 +89,7 @@ function Introduction() {
 
 function ProfileCard() {
   return (
-    <div className={`${GLASS} p-5 sm:p-6`}>
+    <div className={`${GLASS} p-4 sm:p-6`}>
       <SubHeading icon={User}>Profile</SubHeading>
       <dl className="mt-5 grid gap-x-6 gap-y-4 sm:grid-cols-2">
         {PERSONAL_INFO.map(({ key, label, value, highlight }) => {
@@ -147,17 +147,17 @@ function AcademicHighlights() {
   return (
     <div>
       <SubHeading icon={Award}>Academic Highlights</SubHeading>
-      <div className="mt-5 grid grid-cols-3 gap-3">
+      <div className="mt-5 grid grid-cols-1 min-[360px]:grid-cols-3 gap-2.5 sm:gap-3">
         {ACADEMIC_HIGHLIGHTS.map(({ label, value, sub }, i) => (
           <div
             key={label}
-            className={`${GLASS} px-3 py-4 sm:p-5 text-center ${
+            className={`${GLASS} px-2.5 py-3.5 sm:p-5 text-center ${
               i === 0 ? 'border-[#0AAEBB]/35 bg-[#0AAEBB]/[0.07]' : ''
             }`}
           >
             <div
               className="font-bold leading-none text-[#0AAEBB]"
-              style={{ fontSize: i === 0 ? 'clamp(2rem, 4vw, 3rem)' : 'clamp(1.5rem, 3vw, 2.25rem)' }}
+              style={{ fontSize: i === 0 ? 'clamp(1.5rem, 4vw, 3rem)' : 'clamp(1.25rem, 3vw, 2.25rem)' }}
             >
               {value}
             </div>
@@ -184,7 +184,7 @@ function EducationTimeline() {
       <ol className="relative mt-6">
         {/* Connecting line through every node */}
         <span
-          className="absolute left-[19px] top-3 bottom-3 w-px bg-gradient-to-b from-[#0AAEBB] via-[#0AAEBB]/40 to-[#EBE4D3]/10"
+          className="absolute left-[15px] sm:left-[19px] top-3 bottom-3 w-px bg-gradient-to-b from-[#0AAEBB] via-[#0AAEBB]/40 to-[#EBE4D3]/10"
           aria-hidden="true"
         />
         {EDUCATION.map(({ key, Icon, title, institution, current, meta, scoreLabel, score }, i) => (
@@ -193,29 +193,29 @@ function EducationTimeline() {
             key={key}
             delay={i * 0.12}
             y={20}
-            className="relative pl-14 pb-6 last:pb-0"
+            className="relative pl-11 sm:pl-14 pb-5 sm:pb-6 last:pb-0"
           >
             {/* Timeline node */}
             <span
-              className={`absolute left-0 top-0 flex h-10 w-10 items-center justify-center rounded-full border ${
+              className={`absolute left-0 top-0 flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-full border ${
                 current
                   ? 'border-[#0AAEBB] bg-[#0AAEBB] text-[#031211]'
                   : 'border-[#0AAEBB]/40 bg-[#031211] text-[#0AAEBB]'
               }`}
             >
-              <Icon size={18} aria-hidden="true" />
+              <Icon size={17} aria-hidden="true" />
             </span>
 
-            <article className={`${GLASS} p-5 ${current ? 'border-[#0AAEBB]/30' : ''}`}>
-              <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
+            <article className={`${GLASS} p-4 sm:p-5 ${current ? 'border-[#0AAEBB]/30' : ''}`}>
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-start justify-between gap-x-4 gap-y-2.5 sm:gap-y-3">
                 <div className="min-w-0 flex-1">
                   <h4 className="font-semibold leading-snug text-[#EBE4D3]" style={{ fontSize: 'clamp(1rem, 1.4vw, 1.15rem)' }}>
                     {title}
                   </h4>
                   <p className="mt-1 text-sm font-light text-[#EBE4D3]/65">{institution}</p>
                 </div>
-                <div className="text-right">
-                  <div className="text-2xl font-bold leading-none text-[#0AAEBB]">{score}</div>
+                <div className="text-left sm:text-right">
+                  <div className="text-xl sm:text-2xl font-bold leading-none text-[#0AAEBB]">{score}</div>
                   <div className="mt-1 text-[0.65rem] uppercase tracking-[0.12em] text-[#EBE4D3]/45">
                     {scoreLabel}
                   </div>
@@ -247,7 +247,7 @@ export default function AboutSection() {
   return (
     <section
       id="about"
-      className="relative bg-[#0C0C0C] px-5 sm:px-8 md:px-10 py-20 sm:py-24 md:py-28"
+      className="relative bg-[#0C0C0C] px-4 sm:px-8 md:px-10 py-16 sm:py-24 md:py-28"
       style={{
         backgroundImage:
           'radial-gradient(ellipse 50% 40% at 85% 20%, rgba(10,174,187,0.07), transparent 70%)',
@@ -264,7 +264,7 @@ export default function AboutSection() {
           <FadeIn delay={0.1} y={30}>
             <h2
               className="mt-3 font-black uppercase leading-none tracking-tight text-[#EBE4D3]"
-              style={{ fontSize: 'clamp(2.5rem, 9vw, 120px)' }}
+              style={{ fontSize: 'clamp(2.2rem, 9vw, 120px)' }}
             >
               About <span className="text-[#0AAEBB]">Me</span>
             </h2>

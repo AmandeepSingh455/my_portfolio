@@ -67,7 +67,8 @@ const PROJECTS = [
   },
 ];
 
-const RADIUS = 'rounded-[40px] sm:rounded-[50px] md:rounded-[60px]';
+const RADIUS = 'rounded-3xl sm:rounded-[50px] md:rounded-[60px]';
+const IMAGE_RADIUS = 'rounded-2xl sm:rounded-[50px] md:rounded-[60px]';
 
 // Shows the image, or a neat placeholder until the screenshot is added
 function ProjectImage({ src, alt, className = '', style }) {
@@ -76,7 +77,7 @@ function ProjectImage({ src, alt, className = '', style }) {
   if (broken) {
     return (
       <div
-        className={`flex flex-col items-center justify-center gap-2 border border-dashed border-[#D7E2EA]/20 bg-[#D7E2EA]/[0.03] text-[#D7E2EA]/35 ${RADIUS} ${className}`}
+        className={`flex flex-col items-center justify-center gap-2 border border-dashed border-[#D7E2EA]/20 bg-[#D7E2EA]/[0.03] text-[#D7E2EA]/35 ${IMAGE_RADIUS} ${className}`}
         style={style}
         role="img"
         aria-label={`${alt} (image coming soon)`}
@@ -93,7 +94,7 @@ function ProjectImage({ src, alt, className = '', style }) {
       alt={alt}
       loading="lazy"
       onError={() => setBroken(true)}
-      className={`object-cover ${RADIUS} ${className}`}
+      className={`object-cover ${IMAGE_RADIUS} ${className}`}
       style={style}
     />
   );
@@ -105,27 +106,27 @@ function ProjectCard({ project, index, total, progress }) {
   const [col1a, col1b, col2] = project.images;
 
   return (
-    <div className="h-[85vh] sticky top-20 md:top-24">
+    <div className="min-h-[70svh] pb-6 sm:pb-0 sm:h-[85vh] sticky top-20 md:top-24">
       <motion.div
         className={`relative origin-top bg-[#0C0C0C] border-2 border-[#D7E2EA] p-4 sm:p-6 md:p-8 ${RADIUS}`}
         style={{ scale, top: `${index * 22}px` }}
       >
         {/* Top row */}
-        <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 mb-4 sm:mb-6 md:mb-8">
-          <div className="flex items-center gap-4 sm:gap-6 md:gap-8">
+        <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 sm:gap-4 mb-4 sm:mb-6 md:mb-8">
+          <div className="flex items-center gap-3 sm:gap-6 md:gap-8 min-w-0">
             <span
-              className="hero-heading font-black leading-none"
-              style={{ fontSize: 'clamp(3rem, 10vw, 140px)' }}
+              className="hero-heading font-black leading-none flex-shrink-0"
+              style={{ fontSize: 'clamp(2.5rem, 10vw, 140px)' }}
             >
               {String(index + 1).padStart(2, '0')}
             </span>
-            <div className="flex flex-col gap-1">
-              <span className="text-[#D7E2EA]/60 font-light uppercase tracking-widest text-xs sm:text-sm">
+            <div className="flex flex-col gap-0.5 sm:gap-1 min-w-0">
+              <span className="text-[#D7E2EA]/60 font-light uppercase tracking-widest text-[0.7rem] sm:text-sm">
                 {project.category}
               </span>
               <h3
-                className="text-[#D7E2EA] font-medium uppercase"
-                style={{ fontSize: 'clamp(1rem, 2.2vw, 2.1rem)' }}
+                className="text-[#D7E2EA] font-medium uppercase leading-tight break-words"
+                style={{ fontSize: 'clamp(0.95rem, 2.2vw, 2.1rem)' }}
               >
                 {project.name}
               </h3>
@@ -134,9 +135,30 @@ function ProjectCard({ project, index, total, progress }) {
           <LiveProjectButton href={project.liveUrl} projectName={project.name} />
         </div>
 
-        {/* Image grid */}
-        <div className="flex gap-3 sm:gap-4 items-stretch">
-          <div className="flex flex-col gap-3 sm:gap-4" style={{ width: '40%' }}>
+        {/* Mobile image grid (< 640px): featured preview + 2 compact previews */}
+        <div className="sm:hidden flex flex-col gap-2.5">
+          <ProjectImage
+            src={col2}
+            alt={`${project.name} preview 3`}
+            className="w-full h-44"
+          />
+          <div className="grid grid-cols-2 gap-2.5">
+            <ProjectImage
+              src={col1a}
+              alt={`${project.name} preview 1`}
+              className="w-full h-24"
+            />
+            <ProjectImage
+              src={col1b}
+              alt={`${project.name} preview 2`}
+              className="w-full h-24"
+            />
+          </div>
+        </div>
+
+        {/* Tablet & Desktop image grid (>= 640px) — unchanged */}
+        <div className="hidden sm:flex gap-4 items-stretch">
+          <div className="flex flex-col gap-4" style={{ width: '40%' }}>
             <ProjectImage
               src={col1a}
               alt={`${project.name} preview 1`}
@@ -173,19 +195,19 @@ export default function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="relative z-10 bg-[#FFFFFF] px-3 sm:px-4 md:px-6 lg:px-8 pt-6 sm:pt-8 md:pt-10 pb-36 sm:pb-44 md:pb-52"
+      className="relative z-10 bg-[#FFFFFF] px-3 sm:px-4 md:px-6 lg:px-8 pt-6 sm:pt-8 md:pt-10 pb-20 sm:pb-44 md:pb-52"
     >
       <FadeIn y={40}>
         <h2
-          className="font-black uppercase leading-none tracking-tight text-center mb-16 sm:mb-20 md:mb-28"
-          style={{ fontSize: 'clamp(3rem, 12vw, 160px)' }}
+          className="font-black uppercase leading-none tracking-tight text-center mb-10 sm:mb-20 md:mb-28"
+          style={{ fontSize: 'clamp(2.4rem, 12vw, 160px)' }}
         >
           <span className="text-[#000000]">Project</span>
           <span className="text-[#0AAEBB]">s</span>
         </h2>
       </FadeIn>
 
-      <div ref={containerRef} className="w-full max-w-[1800px] mx-auto pb-20 sm:pb-28 md:pb-36">
+      <div ref={containerRef} className="w-full max-w-[1800px] mx-auto pb-8 sm:pb-28 md:pb-36">
         {PROJECTS.map((project, i) => (
           <ProjectCard
             key={project.id}

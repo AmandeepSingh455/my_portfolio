@@ -141,12 +141,12 @@ function MarqueeRow({ row, reducedMotion }) {
 
 function RowLabel({ label, exploring }) {
   return (
-    <div className="mx-auto max-w-7xl px-5 sm:px-8 md:px-10 mb-1 flex items-center gap-3">
+    <div className="mx-auto max-w-7xl px-4 sm:px-8 md:px-10 mb-1 flex items-center gap-2.5 sm:gap-3">
       <span
-        className={`h-1.5 w-1.5 rounded-full ${exploring ? 'bg-[#0AAEBB] animate-pulse motion-reduce:animate-none' : 'bg-[#0AAEBB]'}`}
+        className={`h-1.5 w-1.5 flex-shrink-0 rounded-full ${exploring ? 'bg-[#0AAEBB] animate-pulse motion-reduce:animate-none' : 'bg-[#0AAEBB]'}`}
         aria-hidden="true"
       />
-      <h3 className="text-[0.7rem] sm:text-xs uppercase tracking-[0.25em] font-semibold text-[#374151]">{label}</h3>
+      <h3 className="text-[0.68rem] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.25em] font-semibold text-[#374151]">{label}</h3>
     </div>
   );
 }
@@ -157,9 +157,9 @@ export default function SkillsSection() {
   return (
     <section
       id="skills"
-      className="relative bg-[#FFFFFF] py-20 sm:py-24 md:py-28"
+      className="relative bg-[#FFFFFF] py-16 sm:py-24 md:py-28"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 md:px-10 text-center">
+      <div className="mx-auto max-w-7xl px-4 sm:px-8 md:px-10 text-center">
         <FadeIn y={20}>
           <p className="text-[#0AAEBB] font-medium uppercase tracking-[0.3em] text-xs sm:text-sm">
             Skills
@@ -168,7 +168,7 @@ export default function SkillsSection() {
         <FadeIn delay={0.1} y={30}>
           <h2
             className="mt-3 font-black uppercase leading-none tracking-tight text-[#000000]"
-            style={{ fontSize: 'clamp(2.5rem, 9vw, 120px)' }}
+            style={{ fontSize: 'clamp(2.15rem, 9vw, 120px)' }}
           >
             My Tech <span className="text-[#0AAEBB]">Stack</span>
           </h2>

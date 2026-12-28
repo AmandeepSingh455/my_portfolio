@@ -71,7 +71,7 @@ function Field({ id, label, error, children }) {
 }
 
 const inputClass = (hasError) =>
-  `w-full rounded-2xl border bg-white px-4 py-3 text-[#111827] placeholder:text-gray-400 outline-none transition-all duration-200 focus:bg-white disabled:opacity-60 shadow-sm ${
+  `w-full rounded-2xl border bg-white px-3.5 sm:px-4 py-3 text-base text-[#111827] placeholder:text-gray-400 outline-none transition-all duration-200 focus:bg-white disabled:opacity-60 shadow-sm ${
     hasError
       ? 'border-red-400 focus:border-red-500'
       : 'border-gray-200 hover:border-gray-300 focus:border-[#0AAEBB]'
@@ -158,7 +158,7 @@ function ContactForm() {
   const describe = (f) => (errors[f] ? `contact-${f}-error` : undefined);
 
   return (
-    <form onSubmit={onSubmit} noValidate className={`${GLASS} p-6 sm:p-8`} aria-busy={sending}>
+    <form onSubmit={onSubmit} noValidate className={`${GLASS} p-4 sm:p-8`} aria-busy={sending}>
       <div className="grid gap-5 sm:grid-cols-2">
         <Field id="contact-name" label="Full Name" error={errors.name}>
           <input
@@ -240,7 +240,7 @@ function ContactForm() {
           <div role="status" className="flex items-start gap-3 rounded-2xl border border-[#0AAEBB]/40 bg-[#0AAEBB]/10 px-4 py-3 text-sm text-[#0C6D77]">
             <CheckCircle2 size={18} className="mt-0.5 flex-shrink-0 text-[#0AAEBB]" aria-hidden="true" />
             <span className="flex-1 font-medium">{notice}</span>
-            <button type="button" onClick={() => setStatus('idle')} aria-label="Dismiss" className="text-gray-500 hover:text-gray-800">
+            <button type="button" onClick={() => setStatus('idle')} aria-label="Dismiss" className="p-1.5 -m-1.5 text-gray-500 hover:text-gray-800">
               <X size={16} />
             </button>
           </div>
@@ -249,7 +249,7 @@ function ContactForm() {
           <div role="alert" className="flex items-start gap-3 rounded-2xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-700">
             <AlertCircle size={18} className="mt-0.5 flex-shrink-0 text-red-500" aria-hidden="true" />
             <span className="flex-1 font-medium">{notice}</span>
-            <button type="button" onClick={() => setStatus('idle')} aria-label="Dismiss" className="text-gray-500 hover:text-gray-800">
+            <button type="button" onClick={() => setStatus('idle')} aria-label="Dismiss" className="p-1.5 -m-1.5 text-gray-500 hover:text-gray-800">
               <X size={16} />
             </button>
           </div>
@@ -281,7 +281,7 @@ export default function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative bg-[#FFFFFF] px-5 sm:px-8 md:px-10 py-20 sm:py-24 md:py-28"
+      className="relative bg-[#FFFFFF] px-4 sm:px-8 md:px-10 py-16 sm:py-24 md:py-28"
     >
       <div className="mx-auto max-w-7xl">
         <div className="text-center lg:text-left">
@@ -293,7 +293,7 @@ export default function ContactSection() {
           <FadeIn delay={0.1} y={30}>
             <h2
               className="mt-3 font-black uppercase leading-none tracking-tight text-[#000000]"
-              style={{ fontSize: 'clamp(2.5rem, 9vw, 120px)' }}
+              style={{ fontSize: 'clamp(2.15rem, 9vw, 120px)' }}
             >
               Contact <span className="text-[#0AAEBB]">Me</span>
             </h2>
@@ -315,12 +315,12 @@ export default function ContactSection() {
               <li>
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
-                  className={`${GLASS} group flex items-center gap-4 p-4 transition-all duration-200 hover:border-[#0AAEBB] hover:shadow-sm`}
+                  className={`${GLASS} group flex items-center gap-3 sm:gap-4 p-3.5 sm:p-4 transition-all duration-200 hover:border-[#0AAEBB] hover:shadow-sm`}
                 >
                   <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-2xl border border-[#0AAEBB]/30 bg-[#0AAEBB]/10 text-[#0AAEBB]">
                     <Mail size={20} aria-hidden="true" />
                   </span>
-                  <span className="min-w-0">
+                  <span className="min-w-0 flex-1">
                     <span className="block text-xs uppercase tracking-[0.15em] text-[#6B7280]">Email</span>
                     <span className="block truncate text-[#111827] font-medium group-hover:text-[#0AAEBB] transition-colors">
                       {CONTACT_EMAIL}
@@ -333,12 +333,12 @@ export default function ContactSection() {
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`${GLASS} group flex items-center gap-4 p-4 transition-all duration-200 hover:border-[#0AAEBB] hover:shadow-sm`}
+                  className={`${GLASS} group flex items-center gap-3 sm:gap-4 p-3.5 sm:p-4 transition-all duration-200 hover:border-[#0AAEBB] hover:shadow-sm`}
                 >
                   <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-2xl border border-[#0AAEBB]/30 bg-[#0AAEBB]/10 text-[#0AAEBB]">
                     <MessageCircle size={20} aria-hidden="true" />
                   </span>
-                  <span className="min-w-0">
+                  <span className="min-w-0 flex-1">
                     <span className="block text-xs uppercase tracking-[0.15em] text-[#6B7280]">WhatsApp / Phone</span>
                     <span className="block truncate text-[#111827] font-medium group-hover:text-[#0AAEBB] transition-colors">
                       {PHONE_NUMBER}
@@ -351,12 +351,12 @@ export default function ContactSection() {
                   href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(LOCATION)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`${GLASS} group flex items-center gap-4 p-4 transition-all duration-200 hover:border-[#0AAEBB] hover:shadow-sm`}
+                  className={`${GLASS} group flex items-center gap-3 sm:gap-4 p-3.5 sm:p-4 transition-all duration-200 hover:border-[#0AAEBB] hover:shadow-sm`}
                 >
                   <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-2xl border border-[#0AAEBB]/30 bg-[#0AAEBB]/10 text-[#0AAEBB]">
                     <MapPin size={20} aria-hidden="true" />
                   </span>
-                  <span className="min-w-0">
+                  <span className="min-w-0 flex-1">
                     <span className="block text-xs uppercase tracking-[0.15em] text-[#6B7280]">Location</span>
                     <span className="block text-[#111827] font-medium group-hover:text-[#0AAEBB] transition-colors">
                       {LOCATION}

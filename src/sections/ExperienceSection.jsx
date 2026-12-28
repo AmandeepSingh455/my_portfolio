@@ -66,15 +66,15 @@ function Internships() {
       <GroupHeading icon={Briefcase} title="Internships" count={INTERNSHIPS.length} />
       <ol className="relative mt-6">
         <span
-          className="absolute left-[19px] top-3 bottom-3 w-px bg-gradient-to-b from-[#0AAEBB] via-[#0AAEBB]/40 to-[#EBE4D3]/10"
+          className="absolute left-[15px] sm:left-[19px] top-3 bottom-3 w-px bg-gradient-to-b from-[#0AAEBB] via-[#0AAEBB]/40 to-[#EBE4D3]/10"
           aria-hidden="true"
         />
         {INTERNSHIPS.map((item, i) => (
-          <FadeIn as="li" key={item.id} delay={i * 0.12} y={20} className="relative pl-14 pb-5 last:pb-0">
-            <span className="absolute left-0 top-0 flex h-10 w-10 items-center justify-center rounded-full border border-[#0AAEBB]/50 bg-[#031211] text-[#0AAEBB]">
+          <FadeIn as="li" key={item.id} delay={i * 0.12} y={20} className="relative pl-11 sm:pl-14 pb-5 last:pb-0">
+            <span className="absolute left-0 top-0 flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-[#0AAEBB]/50 bg-[#031211] text-[#0AAEBB]">
               <Briefcase size={17} aria-hidden="true" />
             </span>
-            <article className={`${GLASS} ${HOVER} p-5 sm:p-6`}>
+            <article className={`${GLASS} ${HOVER} p-4 sm:p-6`}>
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <TypeBadge>Internship {String(i + 1).padStart(2, '0')}</TypeBadge>
                 {item.duration && (
@@ -258,7 +258,7 @@ export default function ExperienceSection() {
   return (
     <section
       id="experience"
-      className="relative z-20 bg-[#0C0C0C] px-5 sm:px-8 md:px-10 py-20 sm:py-24 md:py-28 border-t border-[#EBE4D3]/[0.06]"
+      className="relative z-20 bg-[#0C0C0C] px-4 sm:px-8 md:px-10 py-16 sm:py-24 md:py-28 border-t border-[#EBE4D3]/[0.06]"
       style={{
         backgroundImage:
           'radial-gradient(ellipse 50% 40% at 20% 15%, rgba(10,174,187,0.07), transparent 70%)',
@@ -275,7 +275,7 @@ export default function ExperienceSection() {
           <FadeIn delay={0.1} y={30}>
             <h2
               className="mt-3 font-black uppercase leading-[0.95] tracking-tight text-[#EBE4D3]"
-              style={{ fontSize: 'clamp(2.25rem, 7.5vw, 104px)' }}
+              style={{ fontSize: 'clamp(1.75rem, 7.5vw, 104px)' }}
             >
               Experience <span className="text-[#0AAEBB]">&amp; Achievements</span>
             </h2>
