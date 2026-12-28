@@ -106,17 +106,17 @@ function ProjectCard({ project, index, total, progress }) {
   const [col1a, col1b, col2] = project.images;
 
   return (
-    <div className="min-h-[70svh] pb-6 sm:pb-0 sm:h-[85vh] sticky top-20 md:top-24">
+    <div className="min-h-[62svh] pb-5 sm:min-h-0 sm:pb-0 sm:h-[85vh] sticky top-20 md:top-24">
       <motion.div
-        className={`relative origin-top bg-[#0C0C0C] border-2 border-[#D7E2EA] p-4 sm:p-6 md:p-8 ${RADIUS}`}
+        className={`relative origin-top bg-[#0C0C0C] border-2 border-[#D7E2EA] p-3.5 sm:p-6 md:p-8 ${RADIUS}`}
         style={{ scale, top: `${index * 22}px` }}
       >
         {/* Top row */}
-        <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 sm:gap-4 mb-4 sm:mb-6 md:mb-8">
-          <div className="flex items-center gap-3 sm:gap-6 md:gap-8 min-w-0">
+        <div className="relative z-10 flex flex-wrap items-center justify-between gap-2.5 sm:gap-4 mb-3 sm:mb-6 md:mb-8">
+          <div className="flex items-center gap-2.5 sm:gap-6 md:gap-8 min-w-0">
             <span
               className="hero-heading font-black leading-none flex-shrink-0"
-              style={{ fontSize: 'clamp(2.5rem, 10vw, 140px)' }}
+              style={{ fontSize: 'clamp(2.25rem, 10vw, 140px)' }}
             >
               {String(index + 1).padStart(2, '0')}
             </span>
@@ -136,22 +136,22 @@ function ProjectCard({ project, index, total, progress }) {
         </div>
 
         {/* Mobile image grid (< 640px): featured preview + 2 compact previews */}
-        <div className="sm:hidden flex flex-col gap-2.5">
+        <div className="sm:hidden flex flex-col gap-2">
           <ProjectImage
             src={col2}
             alt={`${project.name} preview 3`}
-            className="w-full h-44"
+            className="w-full h-40"
           />
-          <div className="grid grid-cols-2 gap-2.5">
+          <div className="grid grid-cols-2 gap-2">
             <ProjectImage
               src={col1a}
               alt={`${project.name} preview 1`}
-              className="w-full h-24"
+              className="w-full h-[84px]"
             />
             <ProjectImage
               src={col1b}
               alt={`${project.name} preview 2`}
-              className="w-full h-24"
+              className="w-full h-[84px]"
             />
           </div>
         </div>

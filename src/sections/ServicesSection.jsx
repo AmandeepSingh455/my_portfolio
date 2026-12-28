@@ -86,7 +86,7 @@ function ServiceCard({ service, index }) {
   const { title, description, tags, Icon } = service;
 
   return (
-    <TiltCard className="flex flex-col rounded-2xl md:rounded-3xl border border-gray-200 bg-[#FAFAFA] p-3 md:p-7 shadow-sm">
+    <TiltCard className="flex flex-col rounded-2xl md:rounded-3xl border border-gray-200 bg-[#FAFAFA] p-2.5 md:p-7 shadow-sm">
       {/* Teal glow that fades in on hover */}
       <span
         className="pointer-events-none absolute inset-0 rounded-2xl md:rounded-3xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
@@ -98,28 +98,28 @@ function ServiceCard({ service, index }) {
       />
 
       <div className="relative flex items-start justify-between">
-        <span className="flex h-9 w-9 md:h-12 md:w-12 items-center justify-center rounded-xl md:rounded-2xl border border-[#0AAEBB]/30 bg-[#0AAEBB]/10 text-[#0AAEBB] transition-colors duration-300 group-hover:bg-[#0AAEBB] group-hover:text-[#FFFFFF]">
-          <Icon size={22} strokeWidth={1.75} className="h-[17px] w-[17px] md:h-[22px] md:w-[22px]" aria-hidden="true" />
+        <span className="flex h-7 w-7 md:h-12 md:w-12 items-center justify-center rounded-lg md:rounded-2xl border border-[#0AAEBB]/30 bg-[#0AAEBB]/10 text-[#0AAEBB] transition-colors duration-300 group-hover:bg-[#0AAEBB] group-hover:text-[#FFFFFF]">
+          <Icon size={22} strokeWidth={1.75} className="h-[15px] w-[15px] md:h-[22px] md:w-[22px]" aria-hidden="true" />
         </span>
-        <span className="font-black leading-none text-black/[0.07] transition-colors duration-300 group-hover:text-[#0AAEBB]/40 text-2xl md:text-6xl">
+        <span className="font-black leading-none text-black/[0.07] transition-colors duration-300 group-hover:text-[#0AAEBB]/40 text-xl md:text-6xl">
           {String(index + 1).padStart(2, '0')}
         </span>
       </div>
 
       <h3
-        className="relative mt-3 md:mt-6 font-semibold leading-snug md:leading-normal text-[#111827] text-[0.88rem] md:text-[length:clamp(1.15rem,1.6vw,1.4rem)]"
+        className="relative mt-2 md:mt-6 font-semibold leading-tight md:leading-normal text-[#111827] text-[0.84rem] md:text-[length:clamp(1.15rem,1.6vw,1.4rem)]"
       >
         {title}
       </h3>
-      <p className="relative mt-1.5 md:mt-2.5 flex-1 font-light leading-snug md:leading-relaxed text-[#4B5563] text-[0.72rem] md:text-[0.95rem]">
+      <p className="relative mt-1 md:mt-2.5 flex-1 font-light leading-[1.3] md:leading-relaxed text-[#4B5563] text-[0.7rem] md:text-[0.95rem]">
         {description}
       </p>
 
-      <ul className="relative mt-3 md:mt-6 flex flex-wrap gap-1 md:gap-2">
+      <ul className="relative mt-2 md:mt-6 flex flex-wrap gap-[3px] md:gap-2">
         {tags.map((tag) => (
           <li
             key={tag}
-            className="rounded-full border border-gray-200 bg-white px-2 md:px-3 py-0.5 md:py-1 text-[0.6rem] md:text-xs font-medium text-[#374151]"
+            className="rounded-full border border-gray-200 bg-white px-1.5 md:px-3 py-[1px] md:py-1 text-[0.58rem] md:text-xs leading-tight md:leading-4 font-medium text-[#374151]"
           >
             {tag}
           </li>
