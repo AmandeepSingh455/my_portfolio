@@ -4,8 +4,8 @@ export const PROFILE = {
   firstName: 'AS',
   fullName: 'Amandeep Singh',
   // Put your PDF at public/resume/Amandeep_Singh_Resume.pdf
-  resumeUrl: '/resume/Amandeep_Singh_Resume.pdf',
-  resumeFileName: 'Amandeep_Singh_Resume.pdf',
+  resumeUrl: '/resume/AMANDEEP_SINGH_FlowCV_Resume_2026-12-28.pdf',
+  resumeFileName: 'AMANDEEP_SINGH_Resume.pdf',
   email: 'deepamann455@gmail.com',
   phone: '+91 8360942140',
   whatsappNumber: '918360942140',
