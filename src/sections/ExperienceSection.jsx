@@ -19,7 +19,7 @@ import {
 
 // Same glass card style as the About and Contact sections
 const GLASS =
-  'rounded-3xl border border-[#EBE4D3]/10 bg-white/[0.035] backdrop-blur-md shadow-[inset_0_1px_0_rgba(235,228,211,0.06),0_12px_32px_-16px_rgba(0,0,0,0.7)]';
+  'rounded-2xl md:rounded-3xl border border-[#EBE4D3]/10 bg-white/[0.035] backdrop-blur-md shadow-[inset_0_1px_0_rgba(235,228,211,0.06),0_12px_32px_-16px_rgba(0,0,0,0.7)]';
 const HOVER =
   'transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-[#0AAEBB]/40 hover:shadow-[inset_0_1px_0_rgba(235,228,211,0.08),0_18px_40px_-18px_rgba(10,174,187,0.35)] motion-reduce:transition-colors motion-reduce:hover:translate-y-0';
 
@@ -39,9 +39,9 @@ function GroupHeading({ icon: Icon, title, count }) {
 
 function Chip({ icon: Icon, children }) {
   return (
-    <li className="inline-flex items-center gap-1.5 rounded-full bg-[#EBE4D3]/[0.06] px-3 py-1 text-xs text-[#EBE4D3]/75">
-      <Icon size={13} className="text-[#0AAEBB]" aria-hidden="true" />
-      {children}
+    <li className="inline-flex items-center gap-1 md:gap-1.5 rounded-full bg-[#EBE4D3]/[0.06] px-2 md:px-3 py-0.5 md:py-1 text-[0.64rem] md:text-xs text-[#EBE4D3]/75">
+      <Icon size={13} className="h-[11px] w-[11px] md:h-[13px] md:w-[13px] flex-shrink-0 text-[#0AAEBB]" aria-hidden="true" />
+      <span className="leading-tight md:leading-4">{children}</span>
     </li>
   );
 }
@@ -52,7 +52,7 @@ function TypeBadge({ children, variant = 'teal' }) {
       ? 'bg-[#0AAEBB]/15 text-[#0AAEBB]'
       : 'border border-[#EBE4D3]/25 text-[#EBE4D3]/80';
   return (
-    <span className={`rounded-full px-3 py-1 text-[0.68rem] font-medium uppercase tracking-[0.18em] ${styles}`}>
+    <span className={`rounded-full px-2 md:px-3 py-0.5 md:py-1 text-[0.58rem] md:text-[0.68rem] font-medium uppercase tracking-[0.14em] md:tracking-[0.18em] ${styles}`}>
       {children}
     </span>
   );
@@ -64,37 +64,36 @@ function Internships() {
   return (
     <div>
       <GroupHeading icon={Briefcase} title="Internships" count={INTERNSHIPS.length} />
-      <ol className="relative mt-6">
+      <ol className="relative mt-4 md:mt-6 grid grid-cols-2 gap-2.5 md:block">
         <span
-          className="absolute left-[15px] sm:left-[19px] top-3 bottom-3 w-px bg-gradient-to-b from-[#0AAEBB] via-[#0AAEBB]/40 to-[#EBE4D3]/10"
+          className="hidden md:block absolute left-[19px] top-3 bottom-3 w-px bg-gradient-to-b from-[#0AAEBB] via-[#0AAEBB]/40 to-[#EBE4D3]/10"
           aria-hidden="true"
         />
         {INTERNSHIPS.map((item, i) => (
-          <FadeIn as="li" key={item.id} delay={i * 0.12} y={20} className="relative pl-11 sm:pl-14 pb-5 last:pb-0">
-            <span className="absolute left-0 top-0 flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-[#0AAEBB]/50 bg-[#031211] text-[#0AAEBB]">
+          <FadeIn as="li" key={item.id} delay={i * 0.12} y={20} className="relative md:pl-14 md:pb-5 md:last:pb-0 h-full md:h-auto">
+            <span className="hidden md:flex absolute left-0 top-0 h-10 w-10 items-center justify-center rounded-full border border-[#0AAEBB]/50 bg-[#031211] text-[#0AAEBB]">
               <Briefcase size={17} aria-hidden="true" />
             </span>
-            <article className={`${GLASS} ${HOVER} p-4 sm:p-6`}>
-              <div className="flex flex-wrap items-center justify-between gap-3">
+            <article className={`${GLASS} ${HOVER} flex h-full md:h-auto flex-col rounded-2xl md:rounded-3xl p-3 md:p-6`}>
+              <div className="flex flex-wrap items-center justify-between gap-2 md:gap-3">
                 <TypeBadge>Internship {String(i + 1).padStart(2, '0')}</TypeBadge>
                 {item.duration && (
-                  <span className="inline-flex items-center gap-1.5 text-xs text-[#EBE4D3]/55">
+                  <span className="inline-flex items-center gap-1 text-[0.64rem] md:text-xs text-[#EBE4D3]/55">
                     <CalendarDays size={13} aria-hidden="true" />
                     {item.duration}
                   </span>
                 )}
               </div>
               <h4
-                className="mt-4 font-semibold leading-snug text-[#EBE4D3]"
-                style={{ fontSize: 'clamp(1.1rem, 1.6vw, 1.35rem)' }}
+                className="mt-2.5 md:mt-4 font-semibold leading-snug text-[#EBE4D3] text-[0.86rem] md:text-[length:clamp(1.1rem,1.6vw,1.35rem)]"
               >
                 {item.company}
               </h4>
-              <ul className="mt-3 flex flex-wrap gap-2">
+              <ul className="mt-2 md:mt-3 flex flex-wrap gap-1.5 md:gap-2">
                 <Chip icon={Code2}>{item.domain}</Chip>
                 <Chip icon={MapPin}>{item.location}</Chip>
               </ul>
-              <p className="mt-4 text-sm sm:text-[0.95rem] font-light leading-relaxed text-[#EBE4D3]/70">
+              <p className="mt-2.5 md:mt-4 text-[0.73rem] md:text-[0.95rem] font-light leading-snug md:leading-relaxed text-[#EBE4D3]/70">
                 {item.focus}
               </p>
               {item.certificateUrl && (
@@ -102,7 +101,7 @@ function Internships() {
                   href={item.certificateUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-[#0AAEBB] hover:text-[#EBE4D3] transition-colors"
+                  className="mt-3 md:mt-4 inline-flex items-center gap-1.5 text-xs md:text-sm font-medium text-[#0AAEBB] hover:text-[#EBE4D3] transition-colors"
                 >
                   View certificate <ExternalLink size={14} aria-hidden="true" />
                 </a>
@@ -121,17 +120,17 @@ function Hackathons() {
   return (
     <div>
       <GroupHeading icon={Users} title="Hackathons & Events" count={HACKATHONS.length} />
-      <ul className="mt-6 space-y-5">
+      <ul className="mt-4 md:mt-6 space-y-3 md:space-y-5">
         {HACKATHONS.map((item, i) => (
           <FadeIn as="li" key={item.id} delay={0.1 + i * 0.1} y={20}>
             <article
-              className={`${GLASS} ${HOVER} relative overflow-hidden p-5 sm:p-6`}
+              className={`${GLASS} ${HOVER} relative overflow-hidden rounded-2xl md:rounded-3xl p-3.5 md:p-6`}
               style={{
                 backgroundImage:
                   'radial-gradient(120% 70% at 100% 0%, rgba(10,174,187,0.10), transparent 60%)',
               }}
             >
-              <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 md:gap-3">
                 <TypeBadge variant="outline">Hackathon</TypeBadge>
                 {item.date && (
                   <span className="inline-flex items-center gap-1.5 text-xs text-[#EBE4D3]/55">
@@ -142,19 +141,18 @@ function Hackathons() {
               </div>
 
               <h4
-                className="mt-4 font-semibold leading-snug text-[#EBE4D3]"
-                style={{ fontSize: 'clamp(1.1rem, 1.6vw, 1.35rem)' }}
+                className="mt-2.5 md:mt-4 font-semibold leading-snug text-[#EBE4D3] text-[0.95rem] md:text-[length:clamp(1.1rem,1.6vw,1.35rem)]"
               >
                 {item.organization}
               </h4>
-              <p className="mt-1 font-medium text-[#0AAEBB]">{item.role}</p>
+              <p className="mt-0.5 md:mt-1 text-xs md:text-base font-medium text-[#0AAEBB]">{item.role}</p>
 
-              <ul className="mt-3 flex flex-wrap gap-2">
+              <ul className="mt-2 md:mt-3 flex flex-wrap gap-1.5 md:gap-2">
                 <Chip icon={MapPin}>{item.location}</Chip>
                 {item.team && <Chip icon={Users}>Team {item.team}</Chip>}
               </ul>
 
-              <p className="mt-4 text-sm sm:text-[0.95rem] font-light leading-relaxed text-[#EBE4D3]/70">
+              <p className="mt-2.5 md:mt-4 text-xs md:text-[0.95rem] font-light leading-relaxed text-[#EBE4D3]/70">
                 {item.description}
               </p>
 
@@ -242,9 +240,9 @@ function Certifications() {
         </ul>
       ) : (
         <FadeIn y={16}>
-          <div className="mt-6 flex items-center gap-4 rounded-3xl border border-dashed border-[#EBE4D3]/15 px-5 py-5 sm:px-6">
-            <FileText size={22} className="flex-shrink-0 text-[#EBE4D3]/35" aria-hidden="true" />
-            <p className="text-sm font-light text-[#EBE4D3]/55">
+          <div className="mt-3.5 md:mt-6 flex items-center gap-3 md:gap-4 rounded-2xl md:rounded-3xl border border-dashed border-[#EBE4D3]/15 px-4 py-3.5 md:px-6 md:py-5">
+            <FileText size={22} className="h-[18px] w-[18px] md:h-[22px] md:w-[22px] flex-shrink-0 text-[#EBE4D3]/35" aria-hidden="true" />
+            <p className="text-xs md:text-sm font-light text-[#EBE4D3]/55">
               Certificates will be added here soon.
             </p>
           </div>
@@ -258,7 +256,7 @@ export default function ExperienceSection() {
   return (
     <section
       id="experience"
-      className="relative z-20 bg-[#0C0C0C] px-4 sm:px-8 md:px-10 py-16 sm:py-24 md:py-28 border-t border-[#EBE4D3]/[0.06]"
+      className="relative z-20 bg-[#0C0C0C] px-4 md:px-10 py-12 md:py-28 border-t border-[#EBE4D3]/[0.06]"
       style={{
         backgroundImage:
           'radial-gradient(ellipse 50% 40% at 20% 15%, rgba(10,174,187,0.07), transparent 70%)',
@@ -274,7 +272,7 @@ export default function ExperienceSection() {
           </FadeIn>
           <FadeIn delay={0.1} y={30}>
             <h2
-              className="mt-3 font-black uppercase leading-[0.95] tracking-tight text-[#EBE4D3]"
+              className="mt-2 md:mt-3 font-black uppercase leading-[0.95] tracking-tight text-[#EBE4D3]"
               style={{ fontSize: 'clamp(1.75rem, 7.5vw, 104px)' }}
             >
               Experience <span className="text-[#0AAEBB]">&amp; Achievements</span>
@@ -282,7 +280,7 @@ export default function ExperienceSection() {
           </FadeIn>
         </div>
 
-        <div className="mt-12 sm:mt-16 grid gap-12 lg:grid-cols-12 lg:gap-14">
+        <div className="mt-7 md:mt-16 grid gap-7 md:gap-12 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-7">
             <Internships />
           </div>
@@ -291,7 +289,7 @@ export default function ExperienceSection() {
           </div>
         </div>
 
-        <div className="mt-14 sm:mt-16">
+        <div className="mt-7 md:mt-16">
           <Certifications />
         </div>
       </div>

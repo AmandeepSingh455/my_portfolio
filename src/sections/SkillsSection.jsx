@@ -27,7 +27,7 @@ function SkillIcon({ skill, exploring }) {
 
   return (
     <span
-      className={`flex h-10 w-10 sm:h-11 sm:w-11 flex-shrink-0 items-center justify-center rounded-xl ${
+      className={`flex h-8 w-8 md:h-11 md:w-11 flex-shrink-0 items-center justify-center rounded-lg md:rounded-xl ${
         exploring ? 'bg-[#0AAEBB]/15' : 'bg-[#F3F4F6] border border-[#E5E7EB]'
       }`}
     >
@@ -39,14 +39,14 @@ function SkillIcon({ skill, exploring }) {
           height={26}
           loading="lazy"
           draggable={false}
-          className="h-6 w-6 sm:h-[26px] sm:w-[26px] object-contain"
+          className="h-[18px] w-[18px] md:h-[26px] md:w-[26px] object-contain"
           onError={() => setBroken(true)}
         />
       ) : (
         <Fallback
           size={22}
           strokeWidth={1.75}
-          className={exploring ? 'text-[#0AAEBB]' : 'text-[#111827]'}
+          className={`h-[17px] w-[17px] md:h-[22px] md:w-[22px] ${exploring ? 'text-[#0AAEBB]' : 'text-[#111827]'}`}
           aria-hidden="true"
         />
       )}
@@ -62,20 +62,20 @@ function SkillCard({ skill, index, exploring, hidden }) {
   return (
     <li className="skill-float flex-shrink-0" style={{ animationDelay: floatDelay }} aria-hidden={hidden || undefined}>
       <div
-        className={`skill-card ${tilt} flex items-center gap-3 rounded-2xl border px-3.5 py-3 sm:px-4 sm:py-3.5 backdrop-blur-md ${
+        className={`skill-card ${tilt} flex items-center gap-2 md:gap-3 rounded-xl md:rounded-2xl border px-2.5 py-2 md:px-4 md:py-3.5 backdrop-blur-md ${
           exploring
             ? 'border-dashed border-[#0AAEBB]/45 bg-[#0AAEBB]/[0.06]'
             : 'border-[#E5E7EB] bg-white'
         }`}
       >
         <SkillIcon skill={skill} exploring={exploring} />
-        <div className="flex flex-col pr-1">
+        <div className="flex flex-col pr-0.5 md:pr-1">
           {skill.tag && (
-            <span className="text-[0.62rem] sm:text-[0.68rem] uppercase tracking-[0.18em] text-[#0AAEBB] font-semibold">
+            <span className="text-[0.56rem] md:text-[0.68rem] uppercase tracking-[0.16em] md:tracking-[0.18em] text-[#0AAEBB] font-semibold">
               {skill.tag}
             </span>
           )}
-          <span className="whitespace-nowrap text-sm sm:text-base font-medium text-[#111827]">
+          <span className="whitespace-nowrap text-xs md:text-base font-medium text-[#111827]">
             {skill.name}
           </span>
         </div>
@@ -108,7 +108,7 @@ function MarqueeRow({ row, reducedMotion }) {
   return (
     <div>
       <RowLabel label={label} exploring={exploring} />
-      <div className="skills-row skills-mask overflow-hidden py-4 sm:py-5">
+      <div className="skills-row skills-mask overflow-hidden py-2.5 md:py-5">
         {/* Screen readers get one clean list; the moving copies are hidden from them */}
         <ul className="sr-only">
           {skills.map((s) => (
@@ -121,7 +121,7 @@ function MarqueeRow({ row, reducedMotion }) {
         >
           {/* Two identical halves; the track moves exactly one half, then loops invisibly */}
           {[0, 1].map((copy) => (
-            <ul key={copy} className="flex gap-3 sm:gap-4 pr-3 sm:pr-4" aria-hidden="true">
+            <ul key={copy} className="flex gap-2.5 md:gap-4 pr-2.5 md:pr-4" aria-hidden="true">
               {half.map((skill, i) => (
                 <SkillCard
                   key={`${copy}-${i}`}
@@ -141,12 +141,12 @@ function MarqueeRow({ row, reducedMotion }) {
 
 function RowLabel({ label, exploring }) {
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-8 md:px-10 mb-1 flex items-center gap-2.5 sm:gap-3">
+    <div className="mx-auto max-w-7xl px-4 md:px-10 mb-0.5 md:mb-1 flex items-center gap-2 md:gap-3">
       <span
         className={`h-1.5 w-1.5 flex-shrink-0 rounded-full ${exploring ? 'bg-[#0AAEBB] animate-pulse motion-reduce:animate-none' : 'bg-[#0AAEBB]'}`}
         aria-hidden="true"
       />
-      <h3 className="text-[0.68rem] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.25em] font-semibold text-[#374151]">{label}</h3>
+      <h3 className="text-[0.65rem] md:text-xs uppercase tracking-[0.18em] md:tracking-[0.25em] font-semibold text-[#374151]">{label}</h3>
     </div>
   );
 }
@@ -157,9 +157,9 @@ export default function SkillsSection() {
   return (
     <section
       id="skills"
-      className="relative bg-[#FFFFFF] py-16 sm:py-24 md:py-28"
+      className="relative bg-[#FFFFFF] py-12 md:py-28"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-8 md:px-10 text-center">
+      <div className="mx-auto max-w-7xl px-4 md:px-10 text-center">
         <FadeIn y={20}>
           <p className="text-[#0AAEBB] font-medium uppercase tracking-[0.3em] text-xs sm:text-sm">
             Skills
@@ -167,23 +167,22 @@ export default function SkillsSection() {
         </FadeIn>
         <FadeIn delay={0.1} y={30}>
           <h2
-            className="mt-3 font-black uppercase leading-none tracking-tight text-[#000000]"
-            style={{ fontSize: 'clamp(2.15rem, 9vw, 120px)' }}
+            className="mt-2 md:mt-3 font-black uppercase leading-none tracking-tight text-[#000000]"
+            style={{ fontSize: 'clamp(2.1rem, 9vw, 120px)' }}
           >
             My Tech <span className="text-[#0AAEBB]">Stack</span>
           </h2>
         </FadeIn>
         <FadeIn delay={0.2} y={20}>
           <p
-            className="mx-auto mt-5 max-w-xl font-light leading-relaxed text-[#4B5563]"
-            style={{ fontSize: 'clamp(0.95rem, 1.4vw, 1.15rem)' }}
+            className="mx-auto mt-3 md:mt-5 max-w-xl font-light leading-relaxed text-[#4B5563] text-[0.875rem] md:text-[length:clamp(0.95rem,1.4vw,1.15rem)]"
           >
             Technologies and tools I use to build, learn, and create.
           </p>
         </FadeIn>
       </div>
 
-      <FadeIn delay={0.3} y={30} className="mt-12 sm:mt-16 flex flex-col gap-6 sm:gap-8">
+      <FadeIn delay={0.3} y={30} className="mt-8 md:mt-16 flex flex-col gap-3.5 md:gap-8">
         {SKILL_ROWS.map((row) => (
           <MarqueeRow key={row.id} row={row} reducedMotion={reducedMotion} />
         ))}
