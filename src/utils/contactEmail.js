@@ -1,4 +1,36 @@
 /**
+ * Generates a unique enquiry ID for each submission (e.g., ENQ-2027-A8F32B91).
+ */
+export function generateEnquiryId(date = new Date()) {
+  let year;
+  try {
+    year = new Intl.DateTimeFormat('en-IN', {
+      year: 'numeric',
+      timeZone: 'Asia/Kolkata',
+    }).format(date);
+  } catch {
+    year = String(date.getUTCFullYear());
+  }
+
+  let hex = '';
+  const cryptoObj = globalThis.crypto;
+  if (cryptoObj && typeof cryptoObj.getRandomValues === 'function') {
+    const bytes = new Uint8Array(4);
+    cryptoObj.getRandomValues(bytes);
+    hex = Array.from(bytes, (b) => b.toString(16).padStart(2, '0'))
+      .join('')
+      .toUpperCase();
+  } else {
+    hex = Math.floor(Math.random() * 0x100000000)
+      .toString(16)
+      .padStart(8, '0')
+      .toUpperCase();
+  }
+
+  return `ENQ-${year}-${hex}`;
+}
+
+/**
  * Formats submission date and time in Indian Standard Time (IST).
  */
 export function formatIstSubmissionTime(date = new Date()) {
@@ -43,13 +75,20 @@ export function getEmailJsConfig(env = {}) {
 /**
  * Maps Contact Form values to the EmailJS Contact Us template variables.
  */
-export function buildEmailJsTemplateParams(values, date = new Date()) {
+export function buildEmailJsTemplateParams(
+  values = {},
+  date = new Date(),
+  enquiryId = generateEnquiryId(date)
+) {
+  const subject = String(values.subject || '').trim() || 'General Enquiry';
   return {
+    enquiry_id: String(enquiryId || '').trim() || generateEnquiryId(date),
     name: String(values.name || '').trim(),
     email: String(values.email || '').trim(),
-    title: String(values.subject || '').trim(),
-    message: String(values.message || '').trim(),
+    subject,
+    title: subject,
     time: formatIstSubmissionTime(date),
+    message: String(values.message || '').trim(),
   };
 }
 
@@ -61,6 +100,7 @@ export async function sendContactViaEmailJs({
   env = {},
   sendFn,
   date = new Date(),
+  enquiryId,
 }) {
   const config = getEmailJsConfig(env);
   if (!config.isConfigured) {
@@ -74,7 +114,7 @@ export async function sendContactViaEmailJs({
     throw new Error('EmailJS send function is required.');
   }
 
-  const templateParams = buildEmailJsTemplateParams(values, date);
+  const templateParams = buildEmailJsTemplateParams(values, date, enquiryId);
   const response = await sendFn(
     config.serviceId,
     config.templateId,
