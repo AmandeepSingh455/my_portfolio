@@ -34,7 +34,7 @@ test('generates unique enquiry IDs matching ENQ-YYYY-XXXXXXXX using IST year', (
   assert.notEqual(idA, idB);
 });
 
-test('maps form fields to required EmailJS template variables and subject fallback', () => {
+test('maps form fields to exact EmailJS template variables and subject fallback', () => {
   const fixedDate = new Date('2027-01-02T10:00:00Z');
   const params = buildEmailJsTemplateParams(sampleValues, fixedDate);
   assert.deepEqual(
@@ -44,8 +44,8 @@ test('maps form fields to required EmailJS template variables and subject fallba
   assert.match(params.enquiry_id, /^ENQ-2027-[0-9A-F]{8}$/);
   assert.equal(params.name, 'Rahul Sharma');
   assert.equal(params.email, 'rahul@gmail.com');
-  assert.equal(params.subject, 'Portfolio Inquiry');
   assert.equal(params.title, 'Portfolio Inquiry');
+  assert.equal(params.subject, 'Portfolio Inquiry');
   assert.equal(params.message, 'Hello Amandeep, I would like to discuss a project.');
   assert.equal(params.time, formatIstSubmissionTime(fixedDate));
 
@@ -53,8 +53,8 @@ test('maps form fields to required EmailJS template variables and subject fallba
     { ...sampleValues, subject: '   ' },
     fixedDate
   );
-  assert.equal(fallbackParams.subject, 'General Enquiry');
   assert.equal(fallbackParams.title, 'General Enquiry');
+  assert.equal(fallbackParams.subject, 'General Enquiry');
 });
 
 test('detects missing EmailJS environment variables cleanly', () => {
@@ -107,11 +107,15 @@ test('triggers only Contact Us once per mocked submission with unique enquiry_id
   assert.equal(calls[0].serviceId, 'svc_123');
   assert.equal(calls[0].templateId, 'tpl_contact');
   assert.deepEqual(calls[0].options, { publicKey: 'pub_xyz' });
+  assert.deepEqual(
+    Object.keys(calls[0].templateParams).sort(),
+    ['email', 'enquiry_id', 'message', 'name', 'subject', 'time', 'title']
+  );
   assert.match(calls[0].templateParams.enquiry_id, /^ENQ-2027-[0-9A-F]{8}$/);
   assert.equal(calls[0].templateParams.name, 'Rahul Sharma');
   assert.equal(calls[0].templateParams.email, 'rahul@gmail.com');
-  assert.equal(calls[0].templateParams.subject, 'Portfolio Inquiry');
   assert.equal(calls[0].templateParams.title, 'Portfolio Inquiry');
+  assert.equal(calls[0].templateParams.subject, 'Portfolio Inquiry');
   assert.ok(calls[0].templateParams.time.endsWith('IST'));
   assert.equal(
     calls[0].templateParams.message,
@@ -119,6 +123,7 @@ test('triggers only Contact Us once per mocked submission with unique enquiry_id
   );
 
   assert.match(calls[1].templateParams.enquiry_id, /^ENQ-2027-[0-9A-F]{8}$/);
+  assert.equal(calls[1].templateParams.title, 'Full-Stack Role');
   assert.equal(calls[1].templateParams.subject, 'Full-Stack Role');
   assert.notEqual(calls[0].templateParams.enquiry_id, calls[1].templateParams.enquiry_id);
 });

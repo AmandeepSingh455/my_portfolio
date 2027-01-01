@@ -82,13 +82,13 @@ export function buildEmailJsTemplateParams(
 ) {
   const subject = String(values.subject || '').trim() || 'General Enquiry';
   return {
-    enquiry_id: String(enquiryId || '').trim() || generateEnquiryId(date),
     name: String(values.name || '').trim(),
     email: String(values.email || '').trim(),
-    subject,
     title: subject,
-    time: formatIstSubmissionTime(date),
+    subject,
     message: String(values.message || '').trim(),
+    time: formatIstSubmissionTime(date),
+    enquiry_id: String(enquiryId || '').trim() || generateEnquiryId(date),
   };
 }
 
